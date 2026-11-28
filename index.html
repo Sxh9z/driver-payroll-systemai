@@ -423,8 +423,8 @@
                   r.ordersInput.value = String(saved.orders);
                 }
                 if (saved.returns !== undefined && saved.returns !== null) {
-                  r.returnsInput.value = String(saved.returns === '' ? 0 : saved.returns);
-                  r.returnsInput.style.color = Number(r.returnsInput.value) === 0 ? '#9ca3af' : '';
+                  r.returnsInput.value = (saved.returns === '' || Number(saved.returns) === 0) ? '' : String(saved.returns);
+                  r.returnsInput.style.color = r.returnsInput.value === '' ? '#9ca3af' : '';
                 }
                 if (saved.absent === true) {
                   r.absentCheckbox.checked = true;
@@ -470,7 +470,7 @@
             r.to.minInput.value = '00';
             r.to.periodSelect.value = 'صباحًا';
             r.ordersInput.value = '';
-            r.returnsInput.value = '0';
+            r.returnsInput.value = '';
             updateSurplusForRow(i);
           }
 
@@ -880,7 +880,7 @@
             returnsInput.type = 'number';
             returnsInput.min = '0';
             returnsInput.step = '1';
-            returnsInput.value = '0';
+            returnsInput.value = '';
             returnsInput.placeholder = '0';
             returnsInput.style.color = '#9ca3af';
             returnsInput.setAttribute('aria-label', 'المرتجعات - اليوم ' + (i + 1));
@@ -970,7 +970,7 @@
             });
 
             returnsInput.addEventListener('input', function () {
-              returnsInput.style.color = Number(returnsInput.value) === 0 ? '#9ca3af' : '';
+              returnsInput.style.color = returnsInput.value === '' ? '#9ca3af' : '';
               updateSurplusForRow(i);
               applyShiftAmount(i);
               updateTotals();
