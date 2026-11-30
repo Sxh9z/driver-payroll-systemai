@@ -1476,6 +1476,11 @@
           try {
             const branchVal = branchInput ? branchInput.value.trim() : '';
             const nameVal = nameInput ? nameInput.value.trim() : '';
+            const pdfRepName = nameVal
+              ? nameVal.replace(/[\\/:*?"<>|]/g, '').trim().replace(/\\s+/g, '_')
+              : 'مندوب';
+            const pdfDateTag = new Date().toISOString().slice(0, 10);
+            const pdfFileName = 'الراتب_الأسبوعي_' + pdfRepName + '_' + pdfDateTag;
             const weeklyAmount = Number((document.getElementById('total-amount-value') || document.getElementById('total-amount')).textContent) || 0;
             const weeklyOrders = Number(document.getElementById('total-orders').textContent) || 0;
             const weeklyReturns = Number(document.getElementById('total-returns').textContent) || 0;
@@ -1514,7 +1519,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>الراتب الأسبوعي - ${escapePdfHtml(nameVal || 'مندوب')}</title>
+<title>${escapePdfHtml(pdfFileName)}</title>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
   @page { size: A4 landscape; margin: 6mm; }
